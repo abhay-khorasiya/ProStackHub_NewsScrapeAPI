@@ -4,6 +4,11 @@ A config-driven news aggregation REST API built with **Python, FastAPI, Beautifu
 
 NewsScrape automatically collects articles from multiple news websites, normalizes the extracted data, prevents duplicate articles, stores results in SQLite, exposes REST API endpoints, and performs automatic scraping every 6 hours.
 
+## Live Demo
+
+- Swagger API Documentation: https://newscrape-api.onrender.com/docs
+- Base API URL: https://newscrape-api.onrender.com
+
 ## Features
 
 * Config-driven news scraping using YAML
