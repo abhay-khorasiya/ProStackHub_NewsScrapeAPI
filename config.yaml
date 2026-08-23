@@ -1,0 +1,131 @@
+# ==========================================================
+# NewsScrape API Configuration
+# ==========================================================
+# All news source settings are stored here so that new
+# sources can be added without changing Python code.
+# ==========================================================
+
+scraper:
+  timeout: 15
+  retries: 3
+  retry_delay: 2
+  rate_limit: 1.5
+  max_articles_per_source: 20
+
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+
+
+sources:
+
+  # --------------------------------------------------------
+  # BBC NEWS
+  # --------------------------------------------------------
+  - name: "BBC"
+    enabled: true
+
+    base_url: "https://www.bbc.com"
+    start_url: "https://www.bbc.com/news"
+
+    article_selector: "a"
+
+    title_selectors:
+      - "h2"
+      - "h3"
+
+    author_selectors:
+      - "[data-testid='byline-name']"
+      - ".byline__name"
+
+    date_selectors:
+      - "time"
+
+    link_attribute: "href"
+
+    pagination:
+      enabled: false
+      max_pages: 1
+
+
+  # --------------------------------------------------------
+  # THE GUARDIAN
+  # --------------------------------------------------------
+  - name: "The Guardian"
+    enabled: true
+
+    base_url: "https://www.theguardian.com"
+    start_url: "https://www.theguardian.com/international"
+
+    article_selector: "a"
+
+    title_selectors:
+      - "h3"
+      - "span"
+
+    author_selectors:
+      - "[rel='author']"
+      - ".byline"
+
+    date_selectors:
+      - "time"
+
+    link_attribute: "href"
+
+    pagination:
+      enabled: false
+      max_pages: 1
+
+
+  # --------------------------------------------------------
+  # AL JAZEERA
+  # --------------------------------------------------------
+  - name: "Al Jazeera"
+    enabled: true
+
+    base_url: "https://www.aljazeera.com"
+    start_url: "https://www.aljazeera.com/news/"
+
+    article_selector: "a"
+
+    title_selectors:
+      - "h3"
+      - "span"
+
+    author_selectors:
+      - ".article-author-name"
+      - "[class*='author']"
+
+    date_selectors:
+      - "time"
+
+    link_attribute: "href"
+
+    pagination:
+      enabled: false
+      max_pages: 1
+
+
+# ==========================================================
+# DATABASE CONFIGURATION
+# ==========================================================
+
+database:
+  path: "data/news.db"
+
+
+# ==========================================================
+# LOGGING CONFIGURATION
+# ==========================================================
+
+logging:
+  directory: "data/logs"
+  file: "scraper.log"
+  level: "INFO"
+
+
+# ==========================================================
+# SCHEDULER CONFIGURATION
+# ==========================================================
+
+scheduler:
+  enabled: true
+  interval_hours: 6

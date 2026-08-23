@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+beautifulsoup4
+PyYAML
+APScheduler
+pydantic
+pytest
+httpx
